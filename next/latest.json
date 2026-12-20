@@ -1,0 +1,7 @@
+{
+ "v": "0.6.1",
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.1/NEXORA-OS-Update-0.6.1.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.1/NEXORA-OS-Update-0.6.1.deb.sig",
+ "size": 10782348,
+ "notes": "Settings never change by themselves\nEvery widget can be closed\nLock Screen uses your wallpaper\nFour new light themes\nMany fixes"
+}
