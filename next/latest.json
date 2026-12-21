@@ -1,7 +1,7 @@
 {
- "v": "0.6.2",
- "url": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.2/NEXORA-OS-Update-0.6.2.deb",
- "sig": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.2/NEXORA-OS-Update-0.6.2.deb.sig",
- "size": 10785384,
- "notes": "Apps open much faster\nQuick Settings open at once\nUnzipo is now part of the system\nFewer things run in the background\nA sign on the taskbar when an app is opening"
+ "v": "0.6.3",
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.3/NEXORA-OS-Update-0.6.3.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.3/NEXORA-OS-Update-0.6.3.deb.sig",
+ "size": 10785952,
+ "notes": "Chromebooks can now start from the NEXORA USB drive with Ctrl + U"
 }
