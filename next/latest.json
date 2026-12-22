@@ -1,7 +1,7 @@
 {
- "v": "1.0.3",
- "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.0.3/NEXORA-OS-Update-1.0.3.deb",
- "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.0.3/NEXORA-OS-Update-1.0.3.deb.sig",
- "size": 10853204,
- "notes": "The desktop starts again by itself if it ever stops\nThe taskbar and lock screen come back if they were hidden\nCopied text and pictures stay ready to paste after the app closes\nHORIVA shows its tabs on top, like other browsers\nClaude can be added from the Store, under Work\nMicrosoft Store packages show a clear message"
+ "v": "1.1.0",
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.0/NEXORA-OS-Update-1.1.0.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.0/NEXORA-OS-Update-1.1.0.deb.sig",
+ "size": 10859144,
+ "notes": "NEXORA OS now has product keys: try it free for 3 days, then activate with a key\nActivate NEXORA OS opens after setup and in Settings, System, Activation\nBuy a key right from the activation screen with JazzCash\nThe activation screen lets you choose Wi-Fi, restart or shut down"
 }
