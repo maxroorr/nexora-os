@@ -19,5 +19,16 @@ jobs:
           echo "$V" | grep -Eq '^[0-9]+(\.[0-9]+)+$'
           cat part-* > "$F"; cp update.sig "$F.sig"
           openssl pkeyutl -verify -pubin -inkey ../update.pub -rawin -in "$F" -sigfile "$F.sig"
+          # the update information must be signed with the NEXORA update key (the key never leaves NEXORA's own computer)
+          test -s latest.json.sig
+          openssl pkeyutl -verify -pubin -inkey ../update.pub -rawin -in latest.json -sigfile latest.json.sig
+          C=$(jq -r '.channel // "missing"' latest.json)
+          # this public repository only ever releases approved stable versions; candidates stay private
+          if [ "$C" != "stable" ]; then echo "Refused: channel is '$C'. Only approved stable releases are published here."; exit 1; fi
+          test "$(sha256sum "$F" | cut -d' ' -f1)" = "$(jq -r .sha256 latest.json)"
+          test "$(stat -c %s "$F")" = "$(jq -r .size latest.json)"
+          test "$(dpkg-deb -f "$F" Version)" = "$V"
+          test "$(dpkg-deb -f "$F" X-Nexora-Channel || echo stable)" != "candidate"
           jq -r .notes latest.json > notes.txt
-          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" "$F" "$F.sig" latest.json --title "NEXORA OS $V" --notes-file notes.txt
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V already exists"; exit 0; fi
+          gh release create "v$V" "$F" "$F.sig" latest.json latest.json.sig --title "NEXORA OS $V" --notes-file notes.txt --latest
