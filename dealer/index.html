@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA OS Dealer Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17233b;--soft:#5a6680;--brand:#2f62d8;--brand2:#2552bd;--paper:#f4f6fb;--card:#fff;--line:#e2e8f3;--ok:#1d7a46;--okb:#e4f4ea;--warn:#9a5b00;--warnb:#fdf1dc;--bad:#b3261e;--badb:#fbe7e5}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh}
+a{color:var(--brand)}
+header{display:flex;align-items:center;gap:16px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#fff}
+header img{height:28px}
+header .t{font-weight:600;font-size:15px;color:var(--soft);border-left:1px solid var(--line);padding-left:16px}
+header .sp{flex:1}
+main{max-width:1080px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 80px}
+h1{font-size:28px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
+h2{font-size:18px;font-weight:600;margin-bottom:12px}
+.lead{color:var(--soft);margin-bottom:26px;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;color:inherit;border:1px solid #cfd8ea;background:#fff;border-radius:10px;padding:10px 12px;outline:none}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,98,216,.15)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#e8edf7;color:var(--ink)}
+button.p{background:var(--brand);color:#fff}button.p:hover{background:var(--brand2)}
+button.s{padding:6px 11px;font-size:13px}
+button.g{background:none;color:var(--brand);padding:6px 4px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mt{margin-top:18px}
+.msg{min-height:22px;font-size:14px;margin-top:10px;color:var(--bad)}.msg.ok{color:var(--ok)}
+.auth{max-width:420px;margin:40px auto}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.small{font-size:13px;color:var(--soft)}
+.pay{white-space:pre-wrap;background:var(--paper);border-radius:12px;padding:14px;font-size:14px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;background:#eef1f7;color:var(--soft)}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.warn{background:var(--warnb);color:var(--warn)}.tag.bad{background:var(--badb);color:var(--bad)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tabs button{background:none;border-radius:0;padding:10px 14px;color:var(--soft);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--brand);border-color:var(--brand)}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-bottom:28px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:8px 0 8px 36px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;background:#e8eefb;color:var(--brand);font-weight:700;font-size:13px;display:grid;place-items:center}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr}header .t{display:none}}
+</style></head><body>
+<header><img src="mark.png" alt="NEXORA"><span class="t">NEXORA OS Dealer Portal</span><span class="sp"></span><span class="small" id="who"></span><button class="s" id="out" hidden>Sign Out</button></header>
+<main id="app"><div class="small">Loading…</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://avilntapjgywttdqtudp.supabase.co','sb_publishable_1HVGX7H7Rk4kslx55j0OhA_qcNhPMdy');
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pkr=n=>'PKR '+Number(n||0).toLocaleString('en-US');
+const when=d=>d?new Date(d).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'';
+const tag=s=>`<span class="tag ${({approved:'ok',active:'ok',new:'ok',used:'',pending:'warn',rejected:'bad',blocked:'bad',void:'bad'})[s]||''}">${({approved:'Approved',active:'Active',new:'Ready To Use',used:'Used',pending:'Being Checked',rejected:'Not Approved',blocked:'Blocked',void:'Cancelled'})[s]||esc(s)}</span>`;
+let U=null,ADMIN=false,SET={},TAB='pay';
+async function settings(){const{data}=await sb.from('settings').select('k,v');SET=Object.fromEntries((data||[]).map(x=>[x.k,x.v]))}
+const payText=()=>SET.pay_info||'Payment details will be shown here soon. Contact NEXORA support.';
+
+/* ---------- sign in ---------- */
+function authView(mode='in'){app.innerHTML=`<div class="hero"><div><h1>Sell NEXORA OS From Your Shop</h1><p class="lead">Install NEXORA OS on your customers' laptops and Chromebooks. Every installation needs one product key. Dealers pay once to join and then buy keys at a dealer price.</p>
+<ol class="steps"><li>Create your dealer account</li><li>Pay the dealer fee of ${pkr(SET.starter_price)}. It includes ${esc(SET.starter_keys)} keys</li><li>Buy more keys any time for ${pkr(SET.dealer_key_price)} each</li><li>Enter a key when you install NEXORA OS. One key works for one installation</li></ol></div>
+<div class="card"><h2>${mode=='in'?'Sign In':'Create Dealer Account'}</h2>
+<label for="em">Email</label><input id="em" type="email" autocomplete="email">
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="${mode=='in'?'current-password':'new-password'}" minlength="8">
+<div class="row mt"><button class="p" id="go">${mode=='in'?'Sign In':'Create Account'}</button><button class="g" id="sw">${mode=='in'?'New Dealer? Create An Account':'Already A Dealer? Sign In'}</button></div>
+<div class="msg" id="m"></div></div></div>`;
+$('#sw').onclick=()=>authView(mode=='in'?'up':'in');
+const go=async()=>{const e=$('#em').value.trim(),p=$('#pw').value,m=$('#m');m.className='msg';if(!e||p.length<8){m.textContent='Enter your email and a password of at least 8 characters.';return}
+$('#go').disabled=true;const r=mode=='in'?await sb.auth.signInWithPassword({email:e,password:p}):await sb.auth.signUp({email:e,password:p});$('#go').disabled=false;
+if(r.error){m.textContent=r.error.message;return}if(!r.data.session){m.className='msg ok';m.textContent='Check your email and open the link to confirm your account, then sign in.';return}start()};
+$('#go').onclick=go;$('#pw').onkeydown=e=>e.key=='Enter'&&go()}
+
+/* ---------- dealer ---------- */
+async function dealerView(){const{data:d}=await sb.from('dealers').select('*').eq('id',U.id).maybeSingle();
+if(!d)return joinView();
+const[{data:keys},{data:orders}]=await Promise.all([sb.from('keys').select('code,status,device,used_at,created_at').eq('dealer_id',U.id).order('created_at',{ascending:false}),sb.from('orders').select('*').eq('dealer_id',U.id).order('id',{ascending:false})]);
+const free=(keys||[]).filter(k=>k.status=='new'),pend=(orders||[]).find(o=>o.status=='pending');
+let h=`<h1>${esc(d.shop)}</h1><p class="lead">${esc(d.name)} · ${esc(d.city)} · ${tag(d.status)}</p>`;
+if(d.status=='blocked')h+=`<div class="card">This dealer account is blocked. Contact NEXORA support.</div>`;
+else if(d.status=='pending')h+=`<div class="grid g2"><div class="card"><h2>Pay The Dealer Fee</h2><div class="big">${pkr(SET.starter_price)}</div><div class="small">One time. Includes ${esc(SET.starter_keys)} product keys</div><div class="pay">${esc(payText())}</div></div>${pend?`<div class="card"><h2>Payment Being Checked</h2><p class="small">We received your payment details (${esc(pend.method)}, ID ${esc(pend.txn)}). Your account opens as soon as it is approved.</p></div>`:payForm('starter')}</div>`;
+else h+=`<div class="grid g3"><div class="card"><div class="small">Keys Ready To Use</div><div class="big">${free.length}</div></div><div class="card"><div class="small">Keys Used</div><div class="big">${(keys||[]).filter(k=>k.status=='used').length}</div></div><div class="card"><div class="small">Price Per Key</div><div class="big">${pkr(SET.dealer_key_price)}</div></div></div>
+<div class="grid g2 mt"><div class="card"><h2>Buy More Keys</h2><div class="pay">${esc(payText())}</div>${pend?`<p class="small mt">Your last payment is being checked. Keys appear here as soon as it is approved.</p>`:payForm('keys')}</div>
+<div class="card"><h2>How To Use A Key</h2><ol class="steps"><li>Install NEXORA OS on the computer</li><li>The Activate NEXORA OS window opens after setup</li><li>Type the key and press Activate. The computer needs the internet once</li></ol><p class="small">A key works for one installation. If you install NEXORA OS again on the same computer, it needs a new key.</p></div></div>`;
+if(keys?.length)h+=`<div class="card mt"><h2>Your Keys</h2><div class="scroll"><table><tr><th>Key</th><th>Status</th><th>Computer</th><th>Used</th><th></th></tr>${keys.map(k=>`<tr><td class="code">${esc(k.code)}</td><td>${tag(k.status)}</td><td>${esc(k.device||'')}</td><td class="small">${when(k.used_at)}</td><td>${k.status=='new'?`<button class="s" data-copy="${esc(k.code)}">Copy</button>`:''}</td></tr>`).join('')}</table></div></div>`;
+if(orders?.length)h+=`<div class="card mt"><h2>Your Payments</h2><div class="scroll"><table><tr><th>Date</th><th>For</th><th>Amount</th><th>Paid With</th><th>Status</th></tr>${orders.map(o=>`<tr><td class="small">${when(o.created_at)}</td><td>${o.kind=='starter'?'Dealer Fee':o.qty+' Keys'}</td><td>${pkr(o.amount)}</td><td>${esc(o.method)} · ${esc(o.txn)}</td><td>${tag(o.status)}${o.note?`<div class="small">${esc(o.note)}</div>`:''}</td></tr>`).join('')}</table></div></div>`;
+app.innerHTML=h;wire()}
+const payForm=k=>`<div class="card" style="border:0;padding:0">${k=='keys'?`<label for="q">How Many Keys</label><input id="q" type="number" min="1" max="500" value="5"><div class="small" id="tot" style="margin-top:6px"></div>`:'<h2>Send Payment Details</h2>'}
+<label for="me">Paid With</label><select id="me"><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select>
+<label for="tx">Payment ID (Transaction ID)</label><input id="tx" maxlength="80">
+<label for="pf">Payment Screenshot (Optional)</label><input id="pf" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="row mt"><button class="p" id="send" data-kind="${k}">Send Payment Details</button></div><div class="msg" id="pm"></div></div>`;
+function wire(){document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)});
+const q=$('#q'),t=$('#tot');if(q){const f=()=>t.textContent='Total: '+pkr((parseInt(q.value)||0)*Number(SET.dealer_key_price));q.oninput=f;f()}
+const s=$('#send');if(s)s.onclick=async()=>{const m=$('#pm');m.className='msg';const tx=$('#tx').value.trim();if(tx.length<4){m.textContent='Enter the payment ID from your JazzCash, Easypaisa or bank message.';return}
+s.disabled=true;let proof='';const f=$('#pf').files[0];if(f){if(f.size>3e6){m.textContent='The screenshot must be smaller than 3 MB.';s.disabled=false;return}const p=U.id+'/'+Date.now()+'.'+(f.type.split('/')[1]||'jpg');const up=await sb.storage.from('proofs').upload(p,f);if(up.error){m.textContent='The screenshot could not be sent: '+up.error.message;s.disabled=false;return}proof=p}
+const{data,error}=await sb.rpc('nx_dealer_order',{p_kind:s.dataset.kind,p_qty:parseInt($('#q')?.value)||1,p_method:$('#me').value,p_txn:tx,p_proof:proof});s.disabled=false;
+if(error||data?.error){m.textContent=data?.error||error.message;return}dealerView()}}
+function joinView(){app.innerHTML=`<div class="auth card"><h2>Your Shop Details</h2><p class="small">These are shown on your receipts and help us reach you.</p>
+<label for="n">Your Name</label><input id="n" maxlength="80"><label for="s">Shop Name</label><input id="s" maxlength="80"><label for="ph">Phone Number</label><input id="ph" maxlength="30" inputmode="tel"><label for="c">City</label><input id="c" maxlength="60">
+<div class="row mt"><button class="p" id="j">Continue</button></div><div class="msg" id="m"></div></div>`;
+$('#j').onclick=async()=>{const{data,error}=await sb.rpc('nx_dealer_join',{p_name:$('#n').value,p_shop:$('#s').value,p_phone:$('#ph').value,p_city:$('#c').value});if(error||data?.error){$('#m').textContent=data?.error||error.message;return}dealerView()}}
+
+/* ---------- owner ---------- */
+async function adminView(){const T=[['pay','Payments'],['keys','Keys'],['dealers','Dealers'],['devices','Computers'],['set','Prices And Payment']];
+app.innerHTML=`<h1>NEXORA OS Sales</h1><p class="lead">Approve payments, make keys and manage dealers.</p><div class="tabs">${T.map(t=>`<button data-t="${t[0]}" class="${TAB==t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="tv"><div class="small">Loading…</div></div>`;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;adminView()});const v=$('#tv');
+if(TAB=='pay'){const{data}=await sb.from('orders').select('*').order('status',{ascending:false}).order('id',{ascending:false}).limit(300);const L=(data||[]).sort((a,b)=>(a.status=='pending'?0:1)-(b.status=='pending'?0:1));
+v.innerHTML=L.length?`<div class="card scroll"><table><tr><th>Date</th><th>From</th><th>For</th><th>Amount</th><th>Payment</th><th>Status</th><th></th></tr>${L.map(o=>`<tr><td class="small">${when(o.created_at)}</td><td>${esc(o.payer_name||'')}<div class="small">${esc(o.payer_phone||'')}${o.dealer_id?' · Dealer':' · Customer'}</div></td><td>${o.kind=='starter'?'Dealer Fee':o.kind=='customer'?'1 Key For Their Computer':o.qty+' Keys'}</td><td>${pkr(o.amount)}</td><td>${esc(o.method)}<div class="code small">${esc(o.txn)}</div>${o.proof?`<button class="g s" data-proof="${esc(o.proof)}">See Screenshot</button>`:''}</td><td>${tag(o.status)}</td><td>${o.status=='pending'?`<div class="row"><button class="p s" data-ok="${o.id}">Approve</button><button class="s" data-no="${o.id}">Reject</button></div>`:''}</td></tr>`).join('')}</table></div>`:'<div class="card">No payments yet.</div>';
+v.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('nx_admin_decide',{p_order:+b.dataset.ok,p_ok:true,p_note:''});if(r.error||r.data?.error)alert(r.data?.error||r.error.message);adminView()});
+v.querySelectorAll('[data-no]').forEach(b=>b.onclick=async()=>{const n=prompt('Why is it not approved? The buyer sees this.','The payment was not found.');if(n==null)return;const r=await sb.rpc('nx_admin_decide',{p_order:+b.dataset.no,p_ok:false,p_note:n});if(r.error||r.data?.error)alert(r.data?.error||r.error.message);adminView()});
+v.querySelectorAll('[data-proof]').forEach(b=>b.onclick=async()=>{const{data}=await sb.storage.from('proofs').createSignedUrl(b.dataset.proof,300);if(data)window.open(data.signedUrl,'_blank')})}
+if(TAB=='keys'){const[{data:K},{data:D}]=await Promise.all([sb.from('keys').select('*').order('created_at',{ascending:false}).limit(1000),sb.from('dealers').select('id,shop')]);const dn=Object.fromEntries((D||[]).map(d=>[d.id,d.shop]));
+v.innerHTML=`<div class="card"><h2>Make Keys</h2><div class="row"><input id="kn" type="number" min="1" max="200" value="1" style="width:110px"><select id="kd" style="width:auto"><option value="">Not For A Dealer</option>${(D||[]).map(d=>`<option value="${d.id}">${esc(d.shop)}</option>`).join('')}</select><button class="p" id="mk">Make Keys</button></div><div id="newk" class="pay code" hidden></div></div>
+<div class="card mt"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">All Keys</h2><span class="sp" style="flex:1"></span><input id="ks" placeholder="Search A Key, Computer Or Shop" style="max-width:300px"></div><div class="scroll"><table id="kt"></table></div></div>`;
+const draw=()=>{const q=$('#ks').value.trim().toLowerCase();const L=(K||[]).filter(k=>!q||[k.code,k.device,dn[k.dealer_id]].join(' ').toLowerCase().includes(q)).slice(0,300);$('#kt').innerHTML=`<tr><th>Key</th><th>Status</th><th>Dealer</th><th>Computer</th><th>Used</th><th></th></tr>`+L.map(k=>`<tr><td class="code">${esc(k.code)}</td><td>${tag(k.status)}</td><td>${esc(dn[k.dealer_id]||(k.for_install?'Customer':''))}</td><td>${esc(k.device||'')}</td><td class="small">${when(k.used_at)}</td><td class="row">${k.status=='used'?`<button class="s" data-kr="${esc(k.code)}">Free It Again</button>`:''}${k.status!='void'?`<button class="s" data-kv="${esc(k.code)}">Cancel</button>`:''}</td></tr>`).join('');
+v.querySelectorAll('[data-kr]').forEach(b=>b.onclick=async()=>{if(!confirm('Free this key so it can activate another installation?'))return;await sb.rpc('nx_admin_key',{p_code:b.dataset.kr,p_action:'reset'});adminView()});
+v.querySelectorAll('[data-kv]').forEach(b=>b.onclick=async()=>{if(!confirm('Cancel this key? A computer that already uses it stays activated.'))return;await sb.rpc('nx_admin_key',{p_code:b.dataset.kv,p_action:'void'});adminView()})};$('#ks').oninput=draw;draw();
+$('#mk').onclick=async()=>{const r=await sb.rpc('nx_admin_keys',{p_n:parseInt($('#kn').value)||1,p_dealer:$('#kd').value||null});if(r.error||r.data?.error)return alert(r.data?.error||r.error.message);const n=$('#newk');n.hidden=false;n.textContent=r.data.keys.join('\n');K.unshift(...r.data.keys.map(c=>({code:c,status:'new',dealer_id:$('#kd').value||null})));draw()}}
+if(TAB=='dealers'){const[{data:D},{data:K}]=await Promise.all([sb.from('dealers').select('*').order('created_at',{ascending:false}),sb.from('keys').select('dealer_id,status')]);const c=(id,s)=>(K||[]).filter(k=>k.dealer_id==id&&k.status==s).length;
+v.innerHTML=D?.length?`<div class="card scroll"><table><tr><th>Shop</th><th>Contact</th><th>City</th><th>Keys Ready</th><th>Keys Used</th><th>Status</th><th></th></tr>${D.map(d=>`<tr><td><b>${esc(d.shop)}</b><div class="small">${esc(d.name)}</div></td><td>${esc(d.phone)}<div class="small">${esc(d.email)}</div></td><td>${esc(d.city)}</td><td>${c(d.id,'new')}</td><td>${c(d.id,'used')}</td><td>${tag(d.status)}</td><td>${d.status=='blocked'?`<button class="s" data-ds="${d.id}" data-v="active">Unblock</button>`:`<button class="s" data-ds="${d.id}" data-v="blocked">Block</button>`}</td></tr>`).join('')}</table></div>`:'<div class="card">No dealers yet.</div>';
+v.querySelectorAll('[data-ds]').forEach(b=>b.onclick=async()=>{await sb.rpc('nx_admin_dealer',{p_id:b.dataset.ds,p_status:b.dataset.v});adminView()})}
+if(TAB=='devices'){const{data}=await sb.from('devices').select('*').order('last_seen',{ascending:false}).limit(500);
+v.innerHTML=data?.length?`<div class="card scroll"><p class="small" style="margin-bottom:10px">Every computer that started NEXORA OS with the internet on. ${data.length} so far.</p><table><tr><th>Computer</th><th>Version</th><th>First Seen</th><th>Last Seen</th></tr>${data.map(d=>`<tr><td>${esc(d.device)}</td><td>${esc(d.ver)}</td><td class="small">${when(d.first_seen)}</td><td class="small">${when(d.last_seen)}</td></tr>`).join('')}</table></div>`:'<div class="card">No computers yet.</div>'}
+if(TAB=='set'){const F=[['customer_price','Customer Price (PKR)'],['starter_price','Dealer Fee (PKR)'],['starter_keys','Keys Included With The Dealer Fee'],['dealer_key_price','Dealer Price Per Key (PKR)'],['trial_days','Free Days']];
+v.innerHTML=`<div class="grid g2"><div class="card"><h2>Prices</h2>${F.map(f=>`<label for="s_${f[0]}">${f[1]}</label><input id="s_${f[0]}" type="number" min="0" value="${esc(SET[f[0]])}">`).join('')}</div>
+<div class="card"><h2>Payment Details</h2><p class="small">Shown to dealers here and to customers on the Activate NEXORA OS screen.</p><label for="s_pay_info">How To Pay</label><textarea id="s_pay_info" placeholder="JazzCash: 03XX XXXXXXX (Account Name)&#10;Easypaisa: 03XX XXXXXXX (Account Name)">${esc(SET.pay_info)}</textarea><label for="s_support">Help Contact</label><input id="s_support" value="${esc(SET.support)}" placeholder="WhatsApp 03XX XXXXXXX"></div></div>
+<div class="row mt"><button class="p" id="sv">Save Changes</button><span class="msg" id="sm" style="margin:0"></span></div>`;
+$('#sv').onclick=async()=>{for(const k of[...F.map(f=>f[0]),'pay_info','support']){const val=$('#s_'+k).value.trim();if(val!==(SET[k]||'')){const r=await sb.rpc('nx_admin_set',{p_k:k,p_v:val});if(r.error){$('#sm').textContent=r.error.message;return}}}await settings();$('#sm').className='msg ok';$('#sm').textContent='Saved'}}}
+
+/* ---------- start ---------- */
+async function start(){await settings();const{data:{session}}=await sb.auth.getSession();U=session?.user||null;$('#out').hidden=!U;$('#who').textContent=U?.email||'';
+if(!U)return authView(location.hash=='#join'?'up':'in');
+if(location.hash=='#owner'){const r=await sb.rpc('nx_claim_owner');if(r.data?.ok)history.replaceState(null,'',location.pathname)}
+const r=await sb.rpc('is_admin');ADMIN=!!r.data;ADMIN?adminView():dealerView()}
+$('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';start()};
+start();
+</script></body></html>
