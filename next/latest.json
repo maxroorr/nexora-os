@@ -1,7 +1,7 @@
 {
- "v": "1.1.0",
- "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.0/NEXORA-OS-Update-1.1.0.deb",
- "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.0/NEXORA-OS-Update-1.1.0.deb.sig",
- "size": 10859144,
- "notes": "NEXORA OS now has product keys: try it free for 3 days, then activate with a key\nActivate NEXORA OS opens after setup and in Settings, System, Activation\nBuy a key right from the activation screen with JazzCash\nThe activation screen lets you choose Wi-Fi, restart or shut down"
+ "v": "1.1.1",
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.1/NEXORA-OS-Update-1.1.1.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.1/NEXORA-OS-Update-1.1.1.deb.sig",
+ "size": 10859892,
+ "notes": "Windows Support now gets Wine 11, the newest version, which runs more .exe apps\nWindows Support you already have can be updated in Store, Windows Apps\nOpening an .exe before Windows Support is added takes you straight to it\nFixed Windows apps closing at once on some computers"
 }
