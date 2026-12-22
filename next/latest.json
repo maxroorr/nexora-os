@@ -1,10 +1,10 @@
 {
- "v": "1.2.2",
+ "v": "1.2.3",
  "channel": "stable",
- "t": 1797975770,
- "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.2.2/NEXORA-OS-Update-1.2.2.deb",
- "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.2.2/NEXORA-OS-Update-1.2.2.deb.sig",
- "size": 11681620,
- "sha256": "b181b7d00ed724357d272f4a3f2ceffa0e1d5a218c997c9c170d6853fc683e95",
- "notes": "Settings now shows the version that is really installed"
+ "t": 1797981331,
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.2.3/NEXORA-OS-Update-1.2.3.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.2.3/NEXORA-OS-Update-1.2.3.deb.sig",
+ "size": 11684300,
+ "sha256": "971049976de5359d9d6f14972808f0e126e083f6acecc4e1d228e617bcf494d2",
+ "notes": "The official Claude app is added by itself when the computer is online and has 4 GB free, and stays up to date\nThe desktop does far less work while nothing is happening\nOld downloads, package lists and long logs no longer fill the storage"
 }
