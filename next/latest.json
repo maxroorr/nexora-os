@@ -1,7 +1,7 @@
 {
- "v": "0.6.3",
- "url": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.3/NEXORA-OS-Update-0.6.3.deb",
- "sig": "https://github.com/maxroorr/nexora-os/releases/download/v0.6.3/NEXORA-OS-Update-0.6.3.deb.sig",
- "size": 10785952,
- "notes": "Chromebooks can now start from the NEXORA USB drive with Ctrl + U"
+ "v": "1.0.1",
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.0.1/NEXORA-OS-Update-1.0.1.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.0.1/NEXORA-OS-Update-1.0.1.deb.sig",
+ "size": 10849736,
+ "notes": "Right-click works on touchpads: press or tap with two fingers, or Alt + click\nThe battery shows its real level, never above 100%\nWi-Fi, Bluetooth, sound and battery icons show if they are off, on or connected\nQuick Settings tiles say On, Off or Connected\nWindows Support can now be added from the Store\nWindows Parts use the newest download list\nAndroid works on Chromebooks\nThe clock sets itself on more networks\nThe power menu opens next to its button"
 }
