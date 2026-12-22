@@ -73,9 +73,12 @@ function authView(mode='in'){app.innerHTML=`<div class="hero"><div><h1>Sell NEXO
 <ol class="steps"><li>Create your dealer account</li><li>Pay the dealer fee of ${pkr(SET.starter_price)}. It includes ${esc(SET.starter_keys)} keys</li><li>Buy more keys any time for ${pkr(SET.dealer_key_price)} each</li><li>Enter a key when you install NEXORA OS. One key works for one installation</li></ol></div>
 <div class="card"><h2>${mode=='in'?'Sign In':'Create Dealer Account'}</h2>
 <label for="em">Email</label><input id="em" type="email" autocomplete="email">
-<label for="pw">Password</label><input id="pw" type="password" autocomplete="${mode=='in'?'current-password':'new-password'}" minlength="8">
+<label for="pw">Password</label><div class="row" style="flex-wrap:nowrap"><input id="pw" type="password" autocomplete="${mode=='in'?'current-password':'new-password'}" minlength="8"><button class="s" id="eye" type="button">Show</button></div>
 <div class="row mt"><button class="p" id="go">${mode=='in'?'Sign In':'Create Account'}</button><button class="g" id="sw">${mode=='in'?'New Dealer? Create An Account':'Already A Dealer? Sign In'}</button></div>
-<div class="msg" id="m"></div></div></div>`;
+<div class="msg" id="m"></div>
+<div class="mt" style="border-top:1px solid var(--line);padding-top:14px"><div class="small">Or sign in without a password</div><div class="row mt" style="margin-top:8px"><button id="link">Email Me A Sign-In Link</button></div></div></div></div>`;
+$('#eye').onclick=()=>{const p=$('#pw');p.type=p.type=='password'?'text':'password';$('#eye').textContent=p.type=='password'?'Show':'Hide';p.focus()};
+$('#link').onclick=async()=>{const e=$('#em').value.trim(),m=$('#m');m.className='msg';if(!/@/.test(e)){m.textContent='Enter your email first.';return}$('#link').disabled=true;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});$('#link').disabled=false;if(r.error){m.textContent=r.error.message;return}m.className='msg ok';m.textContent='Check your email and open the sign-in link. It opens this page signed in.'};
 $('#sw').onclick=()=>authView(mode=='in'?'up':'in');
 const go=async()=>{const e=$('#em').value.trim(),p=$('#pw').value,m=$('#m');m.className='msg';if(!e||p.length<8){m.textContent='Enter your email and a password of at least 8 characters.';return}
 $('#go').disabled=true;const r=mode=='in'?await sb.auth.signInWithPassword({email:e,password:p}):await sb.auth.signUp({email:e,password:p});$('#go').disabled=false;
@@ -145,5 +148,6 @@ if(!U)return authView(location.hash=='#join'?'up':'in');
 if(location.hash=='#owner'){const r=await sb.rpc('nx_claim_owner');if(r.data?.ok)history.replaceState(null,'',location.pathname)}
 const r=await sb.rpc('is_admin');ADMIN=!!r.data;ADMIN?adminView():dealerView()}
 $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';start()};
+sb.auth.onAuthStateChange((ev)=>{if(ev=='SIGNED_IN'&&!U)start()});
 start();
 </script></body></html>
