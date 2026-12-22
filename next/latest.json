@@ -1,7 +1,10 @@
 {
- "v": "1.1.1",
- "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.1/NEXORA-OS-Update-1.1.1.deb",
- "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.1.1/NEXORA-OS-Update-1.1.1.deb.sig",
- "size": 10859892,
- "notes": "Windows Support now gets Wine 11, the newest version, which runs more .exe apps\nWindows Support you already have can be updated in Store, Windows Apps\nOpening an .exe before Windows Support is added takes you straight to it\nFixed Windows apps closing at once on some computers"
+ "v": "1.2.1",
+ "channel": "stable",
+ "t": 1797973347,
+ "url": "https://github.com/maxroorr/nexora-os/releases/download/v1.2.1/NEXORA-OS-Update-1.2.1.deb",
+ "sig": "https://github.com/maxroorr/nexora-os/releases/download/v1.2.1/NEXORA-OS-Update-1.2.1.deb.sig",
+ "size": 11681076,
+ "sha256": "79cf69714d9f59006b9ce79436f86cb7a00dd60ba68db30df427a43391259c80",
+ "notes": "Files has tabs, a preview pane, batch rename and a duplicate finder\nTerminal has tabs, split view and themes\nStore shows whether each app is Native, Compatible or Unsupported\nNew Chromebook compatibility check\nUpdates are safer: a checked restore point is made before every later update, and an interrupted Time Travel finishes by itself"
 }
